@@ -60,6 +60,15 @@ public enum ContentRetrieverDocumentation implements ObservationDocumentation {
             public String asString() {
                 return "langchain4j.retrieval.contents.count";
             }
+        },
+        /**
+         * Opt-in: only with {@link DefaultContentRetrieverConvention#DefaultContentRetrieverConvention(boolean)}.
+         */
+        QUERY_TEXT {
+            @Override
+            public String asString() {
+                return "gen_ai.retrieval.query.text";
+            }
         };
     }
 }

@@ -3,6 +3,7 @@ package dev.langchain4j.observation.listener;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import dev.langchain4j.observation.convention.DefaultContentRetrieverConvention;
 import dev.langchain4j.rag.content.Content;
 import dev.langchain4j.rag.content.retriever.ContentRetriever;
 import dev.langchain4j.rag.query.Query;
@@ -49,6 +50,20 @@ class ObservationContentRetrieverListenerTest {
                 .hasSingleObservationThat()
                 .doesNotHaveHighCardinalityKeyValueWithKey("gen_ai.retrieval.query.text")
                 .hasHighCardinalityKeyValue("langchain4j.retrieval.contents.count", "0");
+    }
+
+    @Test
+    void should_record_the_query_text_when_asked() {
+        ContentRetriever retriever = ((ContentRetriever) query -> List.of())
+                .addListener(
+                        new ObservationContentRetrieverListener(registry, new DefaultContentRetrieverConvention(true)));
+
+        retriever.retrieve(Query.from("capital of France?"));
+
+        TestObservationRegistryAssert.assertThat(registry)
+                .hasSingleObservationThat()
+                .hasHighCardinalityKeyValue("gen_ai.retrieval.query.text", "capital of France?")
+                .hasLowCardinalityKeyValue("outcome", "SUCCESS");
     }
 
     @Test
