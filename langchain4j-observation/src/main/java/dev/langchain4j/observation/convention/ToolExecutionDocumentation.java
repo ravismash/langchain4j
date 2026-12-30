@@ -29,13 +29,10 @@ public enum ToolExecutionDocumentation implements ObservationDocumentation {
         }
     };
 
+    /**
+     * The tags of the {@code gen_ai.execute_tool.duration} timer, the same as the agentic module records.
+     */
     public enum LowCardinalityValues implements KeyName {
-        OPERATION_NAME {
-            @Override
-            public String asString() {
-                return "gen_ai.operation.name";
-            }
-        },
         TOOL_NAME {
             @Override
             public String asString() {
@@ -53,6 +50,16 @@ public enum ToolExecutionDocumentation implements ObservationDocumentation {
             public String asString() {
                 return "outcome";
             }
+        },
+        /**
+         * The class name of the exception, {@code _OTHER} when the error was sent to the LLM without one, and
+         * {@code none} when the tool did not fail.
+         */
+        ERROR_TYPE {
+            @Override
+            public String asString() {
+                return "error.type";
+            }
         };
     }
 
@@ -60,6 +67,12 @@ public enum ToolExecutionDocumentation implements ObservationDocumentation {
      * Only added to the span, not to the timer, so that the timer always has the same tags.
      */
     public enum HighCardinalityValues implements KeyName {
+        OPERATION_NAME {
+            @Override
+            public String asString() {
+                return "gen_ai.operation.name";
+            }
+        },
         TOOL_CALL_ID {
             @Override
             public String asString() {
@@ -72,10 +85,22 @@ public enum ToolExecutionDocumentation implements ObservationDocumentation {
                 return "gen_ai.tool.description";
             }
         },
-        ERROR_TYPE {
+        /**
+         * Opt-in: only with {@link DefaultToolExecutionConvention#DefaultToolExecutionConvention(boolean, boolean)}.
+         */
+        TOOL_CALL_ARGUMENTS {
             @Override
             public String asString() {
-                return "error.type";
+                return "gen_ai.tool.call.arguments";
+            }
+        },
+        /**
+         * Opt-in: only with {@link DefaultToolExecutionConvention#DefaultToolExecutionConvention(boolean, boolean)}.
+         */
+        TOOL_CALL_RESULT {
+            @Override
+            public String asString() {
+                return "gen_ai.tool.call.result";
             }
         };
     }

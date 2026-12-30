@@ -14,6 +14,7 @@ public class ToolExecutionObservationContext extends Observation.Context {
     private final ToolExecutionRequest request;
     private final @Nullable String toolDescription;
     private @Nullable Throwable toolError;
+    private @Nullable String toolResult;
     private boolean failed;
 
     public ToolExecutionObservationContext(ToolExecutionRequest request, @Nullable String toolDescription) {
@@ -38,6 +39,17 @@ public class ToolExecutionObservationContext extends Observation.Context {
 
     public void setFailed(boolean failed) {
         this.failed = failed;
+    }
+
+    /**
+     * The result of the tool as sent to the LLM, or {@code null} when it has none yet.
+     */
+    public @Nullable String getToolResult() {
+        return toolResult;
+    }
+
+    public void setToolResult(@Nullable String toolResult) {
+        this.toolResult = toolResult;
     }
 
     public @Nullable Throwable getToolError() {
